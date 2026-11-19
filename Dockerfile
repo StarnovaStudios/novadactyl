@@ -26,7 +26,8 @@ RUN if [ "$DEV" = "false" ]; then \
 
 # Stage 1:
 # Build the actual container with all of the needed PHP dependencies that will run the application
-FROM --platform=$TARGETOS/$TARGETARCH php:8.5-fpm-alpine AS php
+# Pinned so a cached base layer cannot ship an unpatched PHP (8.5.13: 2026-11-19 security release)
+FROM --platform=$TARGETOS/$TARGETARCH php:8.5.13-fpm-alpine AS php
 ARG DEV=false
 WORKDIR /app
 
