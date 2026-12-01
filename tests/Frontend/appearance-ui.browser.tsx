@@ -1,7 +1,7 @@
 import '@/assets/tailwind.css';
-import * as monaco from 'monaco-editor';
 import { type AxiosAdapter, AxiosError, AxiosHeaders, type InternalAxiosRequestConfig } from 'axios';
 import { createStore, StoreProvider } from 'easy-peasy';
+import * as monaco from 'monaco-editor';
 import { act, type ReactNode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
@@ -1236,7 +1236,10 @@ async function run() {
             'Input state survives theme changes',
         );
         assert((await getContent?.()) === 'unsaved-port=25566', 'Unsaved editor content survives theme changes');
-        assert(document.querySelector('.monaco-editor') === editorElement, 'The editor instance survives theme changes');
+        assert(
+            document.querySelector('.monaco-editor') === editorElement,
+            'The editor instance survives theme changes',
+        );
         assert(document.querySelector('.xterm') === consoleElement, 'The terminal instance survives theme changes');
         assert(commandInput.value === 'say unsaved command', 'The unsent console command survives theme changes');
         assert(
