@@ -5,7 +5,8 @@ import { Checkmark, ChevronRight, DotMark } from '@carbon/icons-react';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import * as React from 'react';
 
-import { cn, keepDialogFocus } from '../../lib/utils';
+import { cn } from '../../lib/utils';
+import useMenuDialogFocus from '../../plugins/useMenuDialogFocus';
 
 const DropdownMenu = DropdownMenuPrimitive.Root;
 
@@ -59,21 +60,25 @@ DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayNam
 const DropdownMenuContent = React.forwardRef<
     React.ComponentRef<typeof DropdownMenuPrimitive.Content>,
     React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
->(({ className, sideOffset = 4, onCloseAutoFocus, ...props }, ref) => (
-    <DropdownMenuPrimitive.Portal>
-        <DropdownMenuPrimitive.Content
-            ref={ref}
-            sideOffset={sideOffset}
-            className={cn(
-                'z-50 min-w-[12rem] overflow-hidden rounded-2xl border border-mocha-400 bg-bg-lowered p-1 shadow-xl shadow-[#000000aa]',
-                'data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
-                className,
-            )}
-            {...props}
-            onCloseAutoFocus={keepDialogFocus(onCloseAutoFocus)}
-        />
-    </DropdownMenuPrimitive.Portal>
-));
+>(({ className, sideOffset = 4, onCloseAutoFocus, ...props }, ref) => {
+    const menuFocus = useMenuDialogFocus(ref, onCloseAutoFocus);
+
+    return (
+        <DropdownMenuPrimitive.Portal>
+            <DropdownMenuPrimitive.Content
+                ref={menuFocus.ref}
+                sideOffset={sideOffset}
+                className={cn(
+                    'z-50 min-w-[12rem] overflow-hidden rounded-2xl border border-mocha-400 bg-bg-lowered p-1 shadow-xl shadow-[#000000aa]',
+                    'data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+                    className,
+                )}
+                {...props}
+                onCloseAutoFocus={menuFocus.onCloseAutoFocus}
+            />
+        </DropdownMenuPrimitive.Portal>
+    );
+});
 DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName;
 
 const DropdownMenuItem = React.forwardRef<
