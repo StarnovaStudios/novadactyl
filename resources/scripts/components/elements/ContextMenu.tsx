@@ -2,7 +2,7 @@ import { Check, ChevronsRight, CircleFill } from '@gravity-ui/icons';
 import * as ContextMenuPrimitive from '@radix-ui/react-context-menu';
 import * as React from 'react';
 
-import { cn } from '@/lib/utils';
+import { cn, keepDialogFocus } from '@/lib/utils';
 
 const ContextMenu = ContextMenuPrimitive.Root;
 
@@ -55,7 +55,7 @@ ContextMenuSubContent.displayName = ContextMenuPrimitive.SubContent.displayName;
 const ContextMenuContent = React.forwardRef<
     React.ElementRef<typeof ContextMenuPrimitive.Content>,
     React.ComponentPropsWithoutRef<typeof ContextMenuPrimitive.Content>
->(({ className, ...props }, ref) => (
+>(({ className, onCloseAutoFocus, ...props }, ref) => (
     <ContextMenuPrimitive.Portal>
         <ContextMenuPrimitive.Content
             ref={ref}
@@ -64,6 +64,7 @@ const ContextMenuContent = React.forwardRef<
                 className,
             )}
             {...props}
+            onCloseAutoFocus={keepDialogFocus(onCloseAutoFocus)}
         />
     </ContextMenuPrimitive.Portal>
 ));

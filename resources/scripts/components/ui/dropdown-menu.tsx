@@ -5,7 +5,7 @@ import { Checkmark, ChevronRight, DotMark } from '@carbon/icons-react';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import * as React from 'react';
 
-import { cn } from '../../lib/utils';
+import { cn, keepDialogFocus } from '../../lib/utils';
 
 const DropdownMenu = DropdownMenuPrimitive.Root;
 
@@ -59,7 +59,7 @@ DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayNam
 const DropdownMenuContent = React.forwardRef<
     React.ComponentRef<typeof DropdownMenuPrimitive.Content>,
     React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
->(({ className, sideOffset = 4, ...props }, ref) => (
+>(({ className, sideOffset = 4, onCloseAutoFocus, ...props }, ref) => (
     <DropdownMenuPrimitive.Portal>
         <DropdownMenuPrimitive.Content
             ref={ref}
@@ -70,6 +70,7 @@ const DropdownMenuContent = React.forwardRef<
                 className,
             )}
             {...props}
+            onCloseAutoFocus={keepDialogFocus(onCloseAutoFocus)}
         />
     </DropdownMenuPrimitive.Portal>
 ));
