@@ -29,8 +29,8 @@
   <a href="https://github.com/BlueprintFramework/hydrodactyl/actions/workflows/dev-build.yaml">
     <img src="https://shieldcn.dev/badge/Build-Passing-success.svg?logo=githubactions" alt="Build" />
   </a>
-  <a href="https://github.com/BlueprintFramework/hydrodactyl/releases">
-    <img src="https://shieldcn.dev/badge/Release-v6.3.0-181717.svg?logo=github" alt="Latest release: v6.3.0" />
+  <a href="https://github.com/StarnovaStudios/novadactyl/pkgs/container/novadactyl">
+    <img src="https://shieldcn.dev/badge/Release-v6.4.2--14-181717.svg?logo=github" alt="Latest release: v6.4.2-14" />
   </a>
   <img src="https://shieldcn.dev/badge/Formatted%20with-Biome-93c5fd.svg?logo=biome" alt="Formatted with Biome" />
   <img src="https://shieldcn.dev/badge/Linted%20with-Biome-93c5fd.svg?logo=biome" alt="Linted with Biome" />
@@ -47,6 +47,7 @@ Novadactyl tracks upstream Hydrodactyl releases and adds a few changes on top:
 - **Server switcher** — a dropdown at the top of the sidebar on server pages jumps to any of your other servers, listed under your server groups.
 - **File search** — Cmd/Ctrl+K fuzzy-searches the server's files and folders and jumps straight to the folder or the editor.
 - **Animation levels** — Account → Appearance → Animations: **Full**, **Reduced** (keeps quick color and fade transitions and loading spinners, drops movement and entrance animations) or **Off** (skips every transition and animation so the panel responds instantly). Saved per browser.
+- **Type straight into menu dialogs** — picking Rename, Move or another edit action from a file, backup or group menu puts the cursor in the dialog's text field, so you can type without clicking it first.
 
 ### Docker image
 
@@ -61,7 +62,7 @@ Pin a specific tag in production. Tags follow the upstream release they are buil
 
 ### Releases
 
-Pushing a git tag `novadactyl-vX.Y.Z[-N]` builds and publishes `ghcr.io/starnovastudios/novadactyl:vX.Y.Z[-N]` and `:latest` (see [`.github/workflows/novadactyl.yaml`](.github/workflows/novadactyl.yaml)). Set the same version in `config/app.php` first so the panel reports it. To pick up a new upstream release, merge its tag into `main` and tag the result.
+Pushing a git tag `novadactyl-vX.Y.Z[-N]` builds and publishes `ghcr.io/starnovastudios/novadactyl:vX.Y.Z[-N]` and `:latest` (see [`.github/workflows/novadactyl.yaml`](.github/workflows/novadactyl.yaml)). Set the same version in `config/app.php` first so the panel reports it. To pick up upstream changes, run `git fetch upstream` first (a stale `upstream/main` hides new commits), merge `upstream/main` into `main`, and tag the result. Upstream keeps all strings in one `resources/lang/<locale>/ui.json` per language with the frontend's under `ui.*`, so new Novadactyl strings go there too.
 
 ## About Hydrodactyl
 
