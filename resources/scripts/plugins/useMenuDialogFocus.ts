@@ -1,10 +1,10 @@
 import { type ForwardedRef, useCallback, useRef } from 'react';
 
-const TEXT_FIELD =
-    'textarea:not([disabled], [readonly]), input:not([type], [disabled], [readonly]), ' +
-    ['text', 'search', 'email', 'url', 'tel', 'password', 'number']
-        .map((type) => `input[type=${type}]:not([disabled], [readonly])`)
-        .join(', ');
+// Excludes non-typing inputs rather than listing typing ones: fields like Field type='string' are text inputs too.
+const NOT_TEXT = ['checkbox', 'radio', 'button', 'submit', 'reset', 'file', 'hidden', 'range', 'color', 'image']
+    .map((type) => `[type=${type}]`)
+    .join(', ');
+const TEXT_FIELD = `textarea:not([disabled], [readonly]), input:not(${NOT_TEXT}, [disabled], [readonly])`;
 const FOCUSABLE =
     'button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
