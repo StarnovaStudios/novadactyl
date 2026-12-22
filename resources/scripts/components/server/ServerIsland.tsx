@@ -33,14 +33,14 @@ const ServerIsland = () => {
 
     const statusLabel =
         status === 'offline'
-            ? t('server.status.offline')
+            ? t('ui.server.status.offline')
             : status === 'running'
-              ? t('server.status.online')
+              ? t('ui.server.status.online')
               : status === 'stopping'
-                ? t('server.status.stopping')
+                ? t('ui.server.status.stopping')
                 : status === 'starting'
-                  ? t('server.status.starting')
-                  : t('server.status.fetching');
+                  ? t('ui.server.status.starting')
+                  : t('ui.server.status.fetching');
     const transition = reduceMotion ? { duration: 0 } : { type: 'spring' as const, bounce: 0.2, duration: 0.4 };
 
     return (
@@ -88,7 +88,7 @@ const ServerIsland = () => {
                             className='size-8 rounded-full p-1'
                             aria-expanded={consoleOpen}
                             aria-label={
-                                consoleOpen ? t('server.island.close_console') : t('server.island.open_console')
+                                consoleOpen ? t('ui.server.island.close_console') : t('ui.server.island.open_console')
                             }
                             onClick={() => setConsoleOpen((open) => !open)}
                         >
@@ -105,7 +105,7 @@ const ServerIsland = () => {
                     variant='secondary'
                     size='sm'
                     className='size-8 rounded-full p-1'
-                    aria-label={minimized ? t('server.island.expand') : t('server.island.minimize')}
+                    aria-label={minimized ? t('ui.server.island.expand') : t('ui.server.island.minimize')}
                     onClick={() => setMinimized(!minimized)}
                 >
                     <HugeiconsIcon size={16} icon={minimized ? PlusSignIcon : MinusSignIcon} />

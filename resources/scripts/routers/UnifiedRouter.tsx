@@ -197,7 +197,7 @@ const UnifiedRouter = () => {
                           {
                               to: `/server/${id}`,
                               icon: Cardiogram01Icon,
-                              text: t('navigation.console'),
+                              text: t('ui.navigation.console'),
                               tabName: 'console',
                               ref: NavigationConsole,
                               end: true,
@@ -207,7 +207,7 @@ const UnifiedRouter = () => {
                                     {
                                         to: `/server/${id}/files`,
                                         icon: FolderIcon,
-                                        text: t('navigation.files'),
+                                        text: t('ui.navigation.files'),
                                         tabName: 'files',
                                         ref: NavigationFiles,
                                         end: false,
@@ -218,7 +218,7 @@ const UnifiedRouter = () => {
                                               {
                                                   to: `/server/${id}/installer`,
                                                   icon: Download04Icon,
-                                                  text: t('navigation.installer'),
+                                                  text: t('ui.navigation.installer'),
                                                   tabName: 'installer',
                                                   ref: NavigationInstaller,
                                                   end: false,
@@ -229,8 +229,8 @@ const UnifiedRouter = () => {
                                     {
                                         to: `/server/${id}/databases`,
                                         icon: Database02Icon,
-                                        text: t('navigation.database'),
-                                        minimizedText: t('navigation.database'),
+                                        text: t('ui.navigation.database'),
+                                        minimizedText: t('ui.navigation.database'),
                                         tabName: 'databases',
                                         ref: NavigationDatabases,
                                         end: true,
@@ -239,7 +239,7 @@ const UnifiedRouter = () => {
                                     {
                                         to: `/server/${id}/backups`,
                                         icon: CloudUploadIcon,
-                                        text: t('navigation.backups'),
+                                        text: t('ui.navigation.backups'),
                                         tabName: 'backups',
                                         ref: NavigationBackups,
                                         end: true,
@@ -248,8 +248,8 @@ const UnifiedRouter = () => {
                                     {
                                         to: `/server/${id}/network`,
                                         icon: ConnectIcon,
-                                        text: t('navigation.network'),
-                                        minimizedText: t('navigation.network'),
+                                        text: t('ui.navigation.network'),
+                                        minimizedText: t('ui.navigation.network'),
                                         tabName: 'networking',
                                         ref: NavigationNetworking,
                                         end: true,
@@ -258,7 +258,7 @@ const UnifiedRouter = () => {
                                     {
                                         to: `/server/${id}/users`,
                                         icon: UserMultiple02Icon,
-                                        text: t('navigation.users'),
+                                        text: t('ui.navigation.users'),
                                         tabName: 'users',
                                         ref: NavigationUsers,
                                         end: false,
@@ -267,7 +267,7 @@ const UnifiedRouter = () => {
                                     {
                                         to: `/server/${id}/startup`,
                                         icon: Settings04Icon,
-                                        text: t('navigation.startup'),
+                                        text: t('ui.navigation.startup'),
                                         tabName: 'startup',
                                         ref: NavigationStartup,
                                         end: true,
@@ -276,7 +276,7 @@ const UnifiedRouter = () => {
                                     {
                                         to: `/server/${id}/schedules`,
                                         icon: ClockIcon,
-                                        text: t('navigation.schedule'),
+                                        text: t('ui.navigation.schedule'),
                                         tabName: 'schedules',
                                         ref: NavigationSchedules,
                                         end: false,
@@ -285,7 +285,7 @@ const UnifiedRouter = () => {
                                     {
                                         to: `/server/${id}/settings`,
                                         icon: Settings02Icon,
-                                        text: t('navigation.settings'),
+                                        text: t('ui.navigation.settings'),
                                         tabName: 'settings',
                                         ref: NavigationServerSettings,
                                         end: true,
@@ -294,7 +294,7 @@ const UnifiedRouter = () => {
                                     {
                                         to: `/server/${id}/activity`,
                                         icon: Activity02Icon,
-                                        text: t('navigation.activity'),
+                                        text: t('ui.navigation.activity'),
                                         tabName: 'activity',
                                         ref: NavigationActivity,
                                         end: true,
@@ -307,7 +307,7 @@ const UnifiedRouter = () => {
                                     {
                                         to: `/server/${id}/shell`,
                                         icon: GameControllerIcon,
-                                        text: t('navigation.software'),
+                                        text: t('ui.navigation.software'),
                                         tabName: 'shell',
                                         ref: NavigationShell,
                                         end: true,
@@ -321,7 +321,7 @@ const UnifiedRouter = () => {
                       {
                           to: '/',
                           icon: ServerStack02Icon,
-                          text: t('navigation.servers'),
+                          text: t('ui.navigation.servers'),
                           tabName: 'servers',
                           ref: NavigationServers,
                           end: true,
@@ -329,8 +329,8 @@ const UnifiedRouter = () => {
                       {
                           to: '/account/api',
                           icon: NoteIcon,
-                          text: t('navigation.api_keys'),
-                          minimizedText: t('navigation.api_short'),
+                          text: t('ui.navigation.api_keys'),
+                          minimizedText: t('ui.navigation.api_short'),
                           tabName: 'api',
                           ref: NavigationApi,
                           end: true,
@@ -338,8 +338,8 @@ const UnifiedRouter = () => {
                       {
                           to: '/account/ssh',
                           icon: ComputerTerminal01Icon,
-                          text: t('navigation.ssh_keys'),
-                          minimizedText: t('navigation.ssh_short'),
+                          text: t('ui.navigation.ssh_keys'),
+                          minimizedText: t('ui.navigation.ssh_short'),
                           tabName: 'ssh',
                           ref: NavigationSSH,
                           end: true,
@@ -347,7 +347,7 @@ const UnifiedRouter = () => {
                       {
                           to: '/account',
                           icon: Settings02Icon,
-                          text: t('navigation.settings'),
+                          text: t('ui.navigation.settings'),
                           tabName: 'settings',
                           ref: NavigationSettings,
                           end: true,
@@ -389,7 +389,7 @@ const UnifiedRouter = () => {
                                 <MainWrapper>
                                     {/* server error state */}
                                     {isServerRoute && error && (
-                                        <ServerError title={t('errors.something_went_wrong')} message={error} />
+                                        <ServerError title={t('ui.errors.something_went_wrong')} message={error} />
                                     )}
 
                                     {/* server loading state */}

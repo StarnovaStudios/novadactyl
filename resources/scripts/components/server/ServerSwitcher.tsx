@@ -39,7 +39,7 @@ const ServerSwitcher = () => {
     const grouped = new Set(sections.flatMap((section) => section.items));
     sections.push({
         key: 'ungrouped',
-        label: sections.length > 0 ? t('dashboard.groups.ungrouped') : '',
+        label: sections.length > 0 ? t('ui.dashboard.groups.ungrouped') : '',
         items: (servers?.items ?? []).filter((server) => !grouped.has(server)),
     });
     const visible = sections.filter((section) => section.items.length > 0);
@@ -58,7 +58,7 @@ const ServerSwitcher = () => {
             <DropdownMenuTrigger asChild>
                 <button
                     type='button'
-                    aria-label={t('server.switcher.label')}
+                    aria-label={t('ui.server.switcher.label')}
                     className='flex h-10 w-full min-w-0 items-center justify-between gap-2 rounded-xl border border-[#ffffff12] px-3 text-sm font-semibold text-cream-50 hover:bg-[#ffffff11] cursor-pointer select-none'
                 >
                     <span className='truncate'>{name}</span>
@@ -71,7 +71,7 @@ const ServerSwitcher = () => {
                 className='z-99999 w-(--radix-dropdown-menu-trigger-width) max-h-[60vh] overflow-y-auto select-none'
             >
                 {!servers && (
-                    <DropdownMenuLabel className='font-normal opacity-60'>{t('common.loading')}</DropdownMenuLabel>
+                    <DropdownMenuLabel className='font-normal opacity-60'>{t('ui.common.loading')}</DropdownMenuLabel>
                 )}
                 {visible.map((section, index) => (
                     <div key={section.key}>

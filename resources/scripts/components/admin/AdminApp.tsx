@@ -2,6 +2,7 @@ import GlobalStylesheet from '@/assets/css/GlobalStylesheet';
 import '@/assets/tailwind.css';
 import '@preact/signals-react';
 import {
+    ChatFeedbackIcon,
     Database02Icon,
     Folder01Icon,
     Home01Icon,
@@ -93,6 +94,8 @@ const GeneralSettings = lazy(() => import('./settings/GeneralSettings'));
 const AdvancedSettings = lazy(() => import('./settings/AdvancedSettings'));
 const MailSettings = lazy(() => import('./settings/MailSettings'));
 const CaptchaSettings = lazy(() => import('./settings/CaptchaSettings'));
+const PasskeySettings = lazy(() => import('./settings/PasskeySettings'));
+const TranslationSettings = lazy(() => import('./settings/TranslationSettings'));
 const CustomNavigationSettings = lazy(() => import('./settings/CustomNavigationSettings'));
 const DomainsContainer = lazy(() => import('./settings/domains/DomainsContainer'));
 const DomainFormContainer = lazy(() => import('./settings/domains/DomainFormContainer'));
@@ -139,12 +142,13 @@ const AdminShell = () => {
     const NavigationMounts = useRef<HTMLAnchorElement>(null);
     const NavigationSettings = useRef<HTMLAnchorElement>(null);
     const NavigationApi = useRef<HTMLAnchorElement>(null);
+    const NavigationFeedback = useRef<HTMLAnchorElement>(null);
 
     const navItems: AdminNavItem[] = [
         {
             to: '/',
             icon: Home01Icon,
-            text: t('admin.nav.overview'),
+            text: t('ui.admin.nav.overview'),
             tabName: 'overview',
             ref: NavigationOverview,
             end: true,
@@ -152,7 +156,7 @@ const AdminShell = () => {
         {
             to: '/settings',
             icon: Settings02Icon,
-            text: t('admin.nav.settings'),
+            text: t('ui.admin.nav.settings'),
             tabName: 'settings',
             ref: NavigationSettings,
             end: false,
@@ -160,7 +164,7 @@ const AdminShell = () => {
         {
             to: '/servers',
             icon: ServerStack02Icon,
-            text: t('admin.nav.servers'),
+            text: t('ui.admin.nav.servers'),
             tabName: 'servers',
             ref: NavigationServers,
             end: false,
@@ -168,7 +172,7 @@ const AdminShell = () => {
         {
             to: '/users',
             icon: UserMultiple02Icon,
-            text: t('admin.nav.users'),
+            text: t('ui.admin.nav.users'),
             tabName: 'users',
             ref: NavigationUsers,
             end: false,
@@ -176,7 +180,7 @@ const AdminShell = () => {
         {
             to: '/nodes',
             icon: ServerStack01Icon,
-            text: t('admin.nav.nodes'),
+            text: t('ui.admin.nav.nodes'),
             tabName: 'nodes',
             ref: NavigationNodes,
             end: false,
@@ -184,7 +188,7 @@ const AdminShell = () => {
         {
             to: '/locations',
             icon: Location01Icon,
-            text: t('admin.nav.locations'),
+            text: t('ui.admin.nav.locations'),
             tabName: 'locations',
             ref: NavigationLocations,
             end: false,
@@ -192,7 +196,7 @@ const AdminShell = () => {
         {
             to: '/databases',
             icon: Database02Icon,
-            text: t('admin.nav.databases'),
+            text: t('ui.admin.nav.databases'),
             tabName: 'databases',
             ref: NavigationDatabases,
             end: false,
@@ -200,8 +204,8 @@ const AdminShell = () => {
         {
             to: '/buckets',
             icon: Store01Icon,
-            text: t('admin.nav.buckets'),
-            minimizedText: t('admin.nav.buckets_short'),
+            text: t('ui.admin.nav.buckets'),
+            minimizedText: t('ui.admin.nav.buckets_short'),
             tabName: 'buckets',
             ref: NavigationBuckets,
             end: false,
@@ -209,7 +213,7 @@ const AdminShell = () => {
         {
             to: '/nests',
             icon: Package01Icon,
-            text: t('admin.nav.nests'),
+            text: t('ui.admin.nav.nests'),
             tabName: 'nests',
             ref: NavigationNests,
             end: false,
@@ -217,7 +221,7 @@ const AdminShell = () => {
         {
             to: '/mounts',
             icon: Folder01Icon,
-            text: t('admin.nav.mounts'),
+            text: t('ui.admin.nav.mounts'),
             tabName: 'mounts',
             ref: NavigationMounts,
             end: false,
@@ -225,13 +229,22 @@ const AdminShell = () => {
         {
             to: '/api',
             icon: Key01Icon,
-            text: t('admin.nav.api'),
-            minimizedText: t('admin.nav.api'),
+            text: t('ui.admin.nav.api'),
+            minimizedText: t('ui.admin.nav.api'),
             tabName: 'api',
             ref: NavigationApi,
             end: false,
         },
     ];
+
+    const feedbackNavItem: AdminNavItem = {
+        to: 'https://forms.blueprint.zip/r/hydrodactyl-feedback',
+        icon: ChatFeedbackIcon,
+        text: t('ui.admin.nav.feedback'),
+        tabName: 'feedback',
+        ref: NavigationFeedback,
+        end: true,
+    };
 
     return (
         <SidebarProvider>
@@ -239,8 +252,8 @@ const AdminShell = () => {
                 <div className='flex flex-col w-full h-full relative'>
                     <AppHeader admin />
                     <div className='flex flex-col lg:flex-row h-full w-full overflow-hidden relative'>
-                        <Sidebar navItems={navItems} bottomNavItems={[]} className='hidden lg:flex' />
-                        <MobileSidebar navItems={navItems} admin />
+                        <Sidebar navItems={navItems} bottomNavItems={[feedbackNavItem]} className='hidden lg:flex' />
+                        <MobileSidebar navItems={navItems} bottomNavItems={[feedbackNavItem]} admin />
                         <BottomNav items={navItems} />
                         <MainWrapper>
                             <Suspense fallback={null}>
@@ -300,6 +313,8 @@ const AdminShell = () => {
                                         <Route path='advanced' element={<AdvancedSettings />} />
                                         <Route path='mail' element={<MailSettings />} />
                                         <Route path='captcha' element={<CaptchaSettings />} />
+                                        <Route path='passkeys' element={<PasskeySettings />} />
+                                        <Route path='translations' element={<TranslationSettings />} />
                                         <Route path='custom-navigation' element={<CustomNavigationSettings />} />
                                         <Route path='domains' element={<DomainsContainer />} />
                                         <Route path='domains/new' element={<DomainFormContainer />} />
